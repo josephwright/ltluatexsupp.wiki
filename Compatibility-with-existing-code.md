@@ -1,6 +1,6 @@
 ## Prefixed names
 
-The current latex format code initialises most luatex primitives with a `luatex` primitive, so `\luatexattribute` rather than `\attribute` etc. This differs from the command names in the luatex manual and can lead to some awkward names such as `\luatexluafunction`. It is however reflected in the names used by some existing package defined macro names such as `\newluatexattribute` rather than `\newattribute`.
+The current latex format code initialises most luatex primitives with a `luatex` prefix, so `\luatexattribute` rather than `\attribute` etc. This differs from the command names in the luatex manual and can lead to some awkward names such as `\luatexluafunction`. It is however reflected in the names used by some existing package defined macro names such as `\newluatexattribute` rather than `\newattribute`.
 
 This package currently proposes that the primitives are initialised without prefix, and it models the macro names that it defines on that style.  Note that while testing over the 2015/01/01 format, _both_ sets of primitive names are defined. It may be that that is needed ling term, or perhaps the prefixed names (or most of the prefixed names) can be deprecated/removed.
 
