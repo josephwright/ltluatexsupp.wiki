@@ -60,6 +60,8 @@ Currently basic catcodetable allocation is in ltluatex core but catcodetable sta
 
 Mostly the callback handling should be fully compatible apart from some differences around `luatexbase.reset_callback`. There are very few uses of this, perhaps some package adjustment may be required or the current emulation in `emu-luatexbase` could be improved.
 
+Similarly `priority_in_callback` is not supported returning a number although `emu-luatexbase` emulates this with the new `luatexbase.added_to_callback` returning a boolean which is enough for many uses eg its use in `polyglossia-frpt.lua`
+
 
 ## luatex.sty code
 
