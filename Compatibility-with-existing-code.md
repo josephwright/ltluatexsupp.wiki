@@ -49,7 +49,7 @@ The package specific error printing is available via a syntax such as
 ```
 module_error("mypackage", "the warning message")
 ```
-Thus if the core keeps the current definition a compatibility layer could define a version that returned functions making calls to `module_error` etc, if needed.
+Thus if the core keeps the current definition a compatibility layer could define a version that returned functions making calls to `module_error` etc, if needed. (Need to check `gregorio` package use here.)
 
 #### Catcode tables
 
