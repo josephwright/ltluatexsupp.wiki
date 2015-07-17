@@ -62,7 +62,7 @@ Mostly the callback handling should be fully compatible apart from some differen
 
 ## luatex.sty code
 
-As for `luatexbase` the main issue is to prevent the older code loading if ltluatex is previously loaded (or included in the format). As `luatexbase` relies of `luatex` for much of its allocation and catcodetable setup most of the comments above apply equally to `luatex`. One extra feature here is that `luatex.sty` defines it's version for `\newattribute` with `\newcommand` so you get an error on that name clash even if the package is only loaded. `emu-luatexbase` currently defines `ver@luatex.sty` to suppress loading along with suppressing `luatexbase`. This allows documents explictly loading `\usepackage{luatex}` to continue to function, although more testing of exact level of compatibility needs to be done.
+As for `luatexbase` the main issue is to prevent the older code loading if ltluatex is previously loaded (or included in the format). As `luatexbase` copies the  `luatex` package for much of its allocation and catcodetable setup most of the comments above apply equally to `luatex`. One extra feature here is that `luatex.sty` defines its version of `\newattribute` with `\newcommand` so you get an error on that name clash even if the package is only loaded. `emu-luatexbase` currently defines `ver@luatex.sty` to suppress loading along with suppressing `luatexbase`. This allows documents explictly loading `\usepackage{luatex}` to continue to function, although more testing of exact level of compatibility needs to be done.
 
 
 ## luaotfload and fontspec
