@@ -2,7 +2,7 @@
 
 The current latex format code initialises most luatex primitives with a `luatex` prefix, so `\luatexattribute` rather than `\attribute` etc. This differs from the command names in the luatex manual and can lead to some awkward names such as `\luatexluafunction`. It is however reflected in the names used by some existing package defined macro names such as `\newluatexattribute` rather than `\newattribute`.
 
-This package currently proposes that the primitives are initialised without prefix, and it models the macro names that it defines on that style.  Note that while testing over the 2015/01/01 format, _both_ sets of primitive names are defined. It may be that that is needed ling term, or perhaps the prefixed names (or most of the prefixed names) can be deprecated/removed.
+This package currently proposes that the primitives are initialised without prefix, and it models the macro names that it defines on that style.  Note that while testing over the 2015/01/01 format, _both_ sets of primitive names are defined. It may be that that is needed long term, or perhaps the prefixed names (or most of the prefixed names) can be deprecated/removed.
 
 
 ## luatexbase tex code
@@ -24,29 +24,29 @@ Not specifically related to luatex but as the new code is based on the latex 201
 
 Currently the code has no provision for LaTeX prior to the 2015 release. Alternatives would be to make it `\RequirePackage[2015/01/01]{latexrelease}` in that case to update itself, or to force it to take the `plain` code path and input `etex.src` or to input `etex.sty` or to just define `\e@alloc` and enough to allow the latex code path to be taken. To be decided ...
 
-In plain based format the code is based on `etex.src` for all classic register types so compatibility with existing code should be good. As in the existing code, the `etex.src` macros are patched for extended luatex range. Probably `etex.src` should be updated not to require that but that can be deferred, in addition to the patches made by the `luatex`/`luatexbase` code, the range of `\newfam` is increased from 16 to 256 (to match the range used in the latex 2015 allocation mechanism in xetex and luatex).
+In plain based formats the code is based on `etex.src` for all classic register types so compatibility with existing code should be good. As in the existing code, the `etex.src` macros are patched for extended luatex range. Probably `etex.src` should be updated not to require that but that can be deferred, in addition to the patches made by the `luatex`/`luatexbase` code, the range of `\newfam` is increased from 16 to 256 (to match the range used in the latex 2015 allocation mechanism in xetex and luatex).
 
 
 
 ## luatexbase lua code
 
 #### module declaration
-The `luatexbase` version of `luatexbase.provides_module` returns three print functions with an idiom
+The `luatexbase` version of `luatexbase.provides_module` returns four print functions with an idiom
 
 ```
 local err, warning, info, log = luatexbase.provides_module({name=...})
 ```
 
-This is syntactically correct with the `ltluatex` code but `err`, `warning` and `log` are defined to be nil so that any use of
+This is syntactically correct with the `ltluatex` code but `err`, `warning`, `info` and `log` are defined to be nil so that any use of
 
 ```
-err("zzzz")
+warning("zzzz")
 ```
-would be an error.
+would be a syntax error.
 
 Currently it seems that most packages (other than `luatexbase` itself) either do not define the print functions this way or do not use them and so the current code seems compatible in practice, but this could be reviewed.
 
-The package specific error printing is available via a syntax such as
+The package specific error printing is available in `ltluatex` via a syntax such as
 ```
 module_error("mypackage", "the warning message")
 ```
