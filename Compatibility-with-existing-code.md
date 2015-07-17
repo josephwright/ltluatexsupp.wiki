@@ -9,7 +9,7 @@ This package currently proposes that the primitives are initialised without pref
 
 Currently the `luatexbase` emulation is in a file of a different name (`emu-luatexbase.sty`).
 
-It could be renamed to `luatexbase.sty` but if packages are directly referencing component parts for example `\RequirePackage{luatexbase-attr}` either these need to be suppressed with essentially empty package files, or (as in the current `emu-luatexbase`) the relevant internal command names need to be defined to suppress loading, however that can be tricky if the central code has not been loaded, unless those ver@... commands were defined in the format, so in practice empty package files may be needed if the desire is no change of existing documents or packages loading luatexbase is needed.
+It could be renamed to `luatexbase.sty` but if packages are directly referencing component parts for example `\RequirePackage{luatexbase-attr}` either these need to be suppressed with essentially empty package files, or (as in the current `emu-luatexbase`) the relevant internal command names need to be defined to suppress loading, however that can be tricky if the central code has not been loaded, unless those `ver@...` commands were defined in the format, so in practice empty package files may be needed if the desire is no change of existing documents or packages loading luatexbase is needed.
 
 As the module system is not copied in full, currently `\RequireModule` is defined as a simple wrapper around
 require() in `emu-luatexbase`.
