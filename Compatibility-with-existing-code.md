@@ -50,13 +50,13 @@ luatexbase.module_warning("mypackage", "the warning message")
 
 Currently basic catcodetable allocation is in ltluatex core but catcodetable stack handling is in a subsidiary package. Probably the interface should be arranged that if you load `luatexbase` by name you get both. More testing is required on how compatible this layer is with existing code. In particular probably a metatable matching the one used for attributes will be needed. Also the names of the existing pre-defined tables are currently different. `emu-luatexbase` just defines on of the old names, so that `fontspec` works but probably a better compatibility will be required here.
 
-#### callback control.
+#### Callback control.
 
 Mostly the callback handling should be fully compatible apart from some differences around `luatexbase.reset_callback`. This is not provided in the base `ltuatex` code, equivalent functionality is provided by a combination of `remove_from_callback_ and `disable_callback`.
 
  However  `luatexbase.module_error` is provided in `emu-luatexbase` package.
 
-Similarly `priority_in_callback` is only defined in `emu-luatexbase. For most uses this function was just used as a boolean test (eg its use in `polyglossia-frpt.lua`) for which `lt;uatex` provides the function `in_callback` returning a boolean. `emu-luatex provides  `priority_in_callback`  and also makses `in_callback_ available as `is_active_callback` to match the name in the (unreleased?) version 0.7 of `luatexbase`.
+Similarly `priority_in_callback` is only defined in `emu-luatexbase`. For most uses this function was just used as a boolean test (eg its use in `polyglossia-frpt.lua`) for which `ltluatex` provides the function `in_callback` returning a boolean. `emu-luatexbase` provides  `priority_in_callback`  and also makes `in_callback` available as `is_active_callback` to match the name in the (unreleased?) version 0.7 of `luatexbase`.
 
 
 The priority optional fourth argument of `add_to_callback` is legal but ignored in `ltuatex` due to general lua calling conventions. If control over the order of functions in a callback list is required then the extended version of `remove_from_callback` provided by `ltuatexbase may be used to re-order the list in any way required. See the file `test2.tex` where a list is re-ordered.
