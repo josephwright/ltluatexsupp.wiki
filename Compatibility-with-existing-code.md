@@ -37,20 +37,14 @@ The `luatexbase` version of `luatexbase.provides_module` returns four print func
 local err, warning, info, log = luatexbase.provides_module({name=...})
 ```
 
-This is syntactically correct with the `ltluatex` code but `err`, `warning`, `info` and `log` are defined to be nil so that any use of
+This is syntactically correct with the `ltluatex` code but `err`, `warning`, `info` and `log` are defined to be nil by lua function calling rules. The `emu-luatexbase` wraps the `ltuatex` definition in a function supporting the older interface, although currently `ltluatex` only provides three message types, so `info` and `log` will both be the same function, defined using `module_log`.
 
+The package specific error printing is available in the base `ltluatex` interface via the functions  `luatexbase.module_error`,  `luatexbase.module_warning` or  `luatexbase.module_log`.
+For example:
 ```
-warning("zzzz")
+luatexbase.module_warning("mypackage", "the warning message")
 ```
-would be a syntax error.
 
-Currently it seems that most packages (other than `luatexbase` itself) either do not define the print functions this way or do not use them and so the current code seems compatible in practice, but this could be reviewed.
-
-The package specific error printing is available in `ltluatex` via a syntax such as
-```
-module_error("mypackage", "the warning message")
-```
-Thus if the core keeps the current definition a compatibility layer could define a version that returned functions making calls to `module_error` etc, if needed. (Need to check `gregorio` package use here.)
 
 #### Catcode tables
 
@@ -58,9 +52,16 @@ Currently basic catcodetable allocation is in ltluatex core but catcodetable sta
 
 #### callback control.
 
-Mostly the callback handling should be fully compatible apart from some differences around `luatexbase.reset_callback`. There are very few uses of this, perhaps some package adjustment may be required or the current emulation in `emu-luatexbase` could be improved.
+Mostly the callback handling should be fully compatible apart from some differences around `luatexbase.reset_callback`. This is not provided in the base `ltuatex` code, equivalent functionality is provided by a combination of `remove_from_callback_ and `disable_callback`.
 
-Similarly `priority_in_callback` is not supported returning a number although `emu-luatexbase` emulates this with the new `luatexbase.added_to_callback` returning a boolean which is enough for many uses eg its use in `polyglossia-frpt.lua`
+ However  `luatexbase.module_error` is provided in `emu-luatexbase` package.
+
+Similarly `priority_in_callback` is only defined in `emu-luatexbase. For most uses this function was just used as a boolean test (eg its use in `polyglossia-frpt.lua`) for which `lt;uatex` provides the function `in_callback` returning a boolean. `emu-luatex provides  `priority_in_callback`  and also makses `in_callback_ available as `is_active_callback` to match the name in the (unreleased?) version 0.7 of `luatexbase`.
+
+
+The priority optional fourth argument of `add_to_callback` is legal but ignored in `ltuatex` due to general lua calling conventions. If control over the order of functions in a callback list is required then the extended version of `remove_from_callback` provided by `ltuatexbase may be used to re-order the list in any way required. See the file `test2.tex` where a list is re-ordered.
+
+When defining a user defined callback, the callback type defined as `first` in `luatexbase` is called `exclusive` in `ltluatex`. Currently `emu-luatexbase` does not provide the old name, if this is required it may be better (and certainly simpler) to just provide the alias directly in the core code.
 
 
 ## luatex.sty code
