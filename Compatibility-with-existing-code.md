@@ -14,7 +14,7 @@ It could be renamed to `luatexbase.sty` but if packages are directly referencing
 As the module system is not copied in full, currently `\RequireModule` is defined as a simple wrapper around
 require() in `emu-luatexbase`.
 
-As noted above ltluatex drops `luatex` from command names, this is most noticeable for `\newattribute` where currently there is balance with `\newattribute` giving a `luatex.sty` defined version and `\newluatexattribute` giving a `luatexbase` defined version. Here `ltluatex` only defines `\newattribute` with a new definition that is complete;y different internally (relying  on the registernumber() function) but operational like the luatexbase one, with the allocation visible in the luatexbase.attributes (meta)table. Testing with packages suggests that making this available under both names (`\let` to the same definition) is likely to be needed.
+As noted above ltluatex drops `luatex` from command names, this is most noticeable for `\newattribute` where currently there is balance with `\newattribute` giving a `luatex.sty` defined version and `\newluatexattribute` giving a `luatexbase` defined version. Here `ltluatex` only defines `\newattribute` with a new definition that is completely different internally (relying  on the registernumber() function) but also defining a  luatexbase.attributes (meta)table as before. Testing with packages suggests that making this available under both names (`\let` to the same definition) is likely to be needed.
 
 
 
@@ -22,7 +22,7 @@ As noted above ltluatex drops `luatex` from command names, this is most noticeab
 
 Not specifically related to luatex but as the new code is based on the latex 2015 `\e@alloc` allocation and does not load `etex.sty` when used with latex, etex package commands such as `\reserveinserts` or `loccount` are not defined by default.
 
-Currently the code has no provision for LaTeX prior to the 2015 release. Alternatives would be to make it `\RequirePackage[2015/01/01]{latexrelease}` in that case to update itself, or to force it to take the `plain` code path and input `etex.src` or to input `etex.sty` or to just define `\e@alloc` and enough to allow the latex code path to be taken. To be decided ...
+In LaTeX prior to the 2015 release, the luatexbase emulation forces the loading of the `etex.sty` package and then patches it to match luatex, as for the plain tex usage with `etex.src`. 
 
 In plain based formats the code is based on `etex.src` for all classic register types so compatibility with existing code should be good. As in the existing code, the `etex.src` macros are patched for extended luatex range. Probably `etex.src` should be updated not to require that but that can be deferred, in addition to the patches made by the `luatex`/`luatexbase` code, the range of `\newfam` is increased from 16 to 256 (to match the range used in the latex 2015 allocation mechanism in xetex and luatex).
 
